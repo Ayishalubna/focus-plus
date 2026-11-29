@@ -1,3 +1,4 @@
+
 import streamlit as st
 import numpy as np
 import plotly.graph_objects as go
@@ -13,55 +14,118 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-/* ===== CONIC QUEST: NEON COSMIC ARCADE ===== */
-:root { --cyan:#76f4ff; --pink:#ff78dc; --violet:#a58aff; --ink:#f7f4ff; }
-.stApp {
- background:
-   radial-gradient(ellipse at 12% 18%, rgba(0,225,255,.28), transparent 28%),
-   radial-gradient(ellipse at 88% 16%, rgba(255,54,190,.24), transparent 30%),
-   radial-gradient(ellipse at 52% 92%, rgba(119,72,255,.38), transparent 38%),
-   radial-gradient(circle at 50% 45%, #20245c 0%, #111638 48%, #080b20 100%);
- background-attachment: fixed; color:var(--ink);
+/* CONIC QUEST — illustrated storybook-space theme */
+:root {
+  --ink: #f7f2e8;
+  --muted: #d8d8e4;
+  --panel: rgba(29, 39, 66, .94);
+  --panel2: rgba(43, 54, 79, .94);
+  --gold: #f4c978;
+  --coral: #f29b83;
+  --teal: #86c9c1;
+  --lavender: #b9addd;
 }
-/* cosmic grid + star field */
-.stApp:before { content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.24;
- background-image:linear-gradient(rgba(112,220,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(112,220,255,.12) 1px,transparent 1px);
- background-size:54px 54px; mask-image:linear-gradient(to bottom,black,transparent 92%); }
-.stApp:after { content:"✦      ·          ✧                 ·       ✦            ·"; white-space:pre; position:fixed; inset:4% 0 0 0; pointer-events:none; z-index:0; color:rgba(255,255,255,.35); font-size:22px; letter-spacing:32px; line-height:110px; text-shadow:0 0 12px #76f4ff; }
-.block-container { position:relative; z-index:1; padding-top:1.3rem; padding-bottom:4rem; max-width:1500px; }
-h1,h2,h3,h4 { color:#8df4ff !important; text-shadow:0 0 16px rgba(75,221,255,.32); }
-p,li,label,.stMarkdown,.stCaption,[data-testid="stMetricLabel"],[data-testid="stMetricValue"],[data-testid="stMetricDelta"] { color:#f7f4ff !important; }
-[data-testid="stSidebar"] { background:linear-gradient(180deg,#0b1230 0%,#201344 55%,#30134a 100%); border-right:1px solid rgba(129,220,255,.38); }
-[data-testid="stSidebar"] * { color:#f7f4ff; }
-[data-testid="stSidebar"] h1,[data-testid="stSidebar"] h2,[data-testid="stSidebar"] h3 { color:#82efff !important; }
-.stButton>button { background:linear-gradient(105deg,#7657ff,#078fbd 58%,#db42ae); color:#fff !important; border:1px solid rgba(174,235,255,.55); border-radius:14px; font-weight:850; min-height:46px; box-shadow:0 5px 22px rgba(90,73,255,.32); transition:all .18s ease; }
-.stButton>button:hover { border:1px solid #b5fbff; transform:translateY(-2px); box-shadow:0 8px 30px rgba(75,221,255,.42); }
-/* dark controls: prevent white-on-white text */
-div[data-baseweb="select"]>div,.stNumberInput input,.stTextInput input,.stTextArea textarea { background:#111a3b !important; color:#fff !important; border:1px solid #8270d5 !important; }
-div[data-baseweb="popover"] ul,div[data-baseweb="menu"] { background:#111a3b !important; }
-div[data-baseweb="popover"] li,div[data-baseweb="menu"] li { color:#fff !important; }
-.stSlider [data-baseweb="slider"] { color:#76eaff; }
-/* Alerts have their own solid dark surfaces, with readable text */
-div[data-testid="stAlert"] { background:rgba(18,25,59,.98) !important; border:1px solid rgba(118,244,255,.58) !important; border-radius:15px; color:#fff !important; }
-div[data-testid="stAlert"] p,div[data-testid="stAlert"] span,div[data-testid="stAlert"] div { color:#fff !important; }
-[data-testid="stExpander"] { background:rgba(23,25,65,.94); border:1px solid rgba(132,113,255,.55); border-radius:14px; }
-[data-testid="stMetric"] { background:linear-gradient(135deg,rgba(34,39,83,.92),rgba(62,35,105,.86)); border:1px solid rgba(119,211,255,.38); border-radius:16px; padding:14px; }
-hr { border-color:rgba(145,133,255,.45) !important; }
-/* decorative mascots are in normal document flow, never fixed over text */
-.quest-crew { display:flex; justify-content:space-between; align-items:center; gap:18px; margin:0 0 18px; padding:10px 16px; border:1px solid rgba(128,224,255,.3); border-radius:20px; background:linear-gradient(100deg,rgba(23,31,78,.82),rgba(75,32,100,.72)); box-shadow:0 8px 28px rgba(0,0,0,.22); }
-.quest-friend { display:flex; align-items:center; gap:10px; min-width:0; }
-.quest-friend .avatar { font-size:36px; filter:drop-shadow(0 0 10px rgba(118,244,255,.5)); }
-.quest-friend .bubble { background:#e9f5ff; color:#18234d !important; padding:9px 13px; border-radius:13px; font:800 12px/1.35 sans-serif; box-shadow:0 3px 12px rgba(0,0,0,.2); }
-.quest-crew .crew-center { color:#a9f7ff; font-weight:900; letter-spacing:2px; text-align:center; font-size:12px; }
-@media(max-width:700px){ .quest-crew .crew-center{display:none;} .quest-friend .avatar{font-size:27px;} .quest-friend .bubble{font-size:10px;padding:7px;} }
+.stApp {
+  background-color: #18233b;
+  background-image:
+    radial-gradient(ellipse at 12% 18%, rgba(242,155,131,.26), transparent 28%),
+    radial-gradient(ellipse at 86% 14%, rgba(134,201,193,.24), transparent 27%),
+    radial-gradient(ellipse at 75% 82%, rgba(185,173,221,.20), transparent 30%),
+    radial-gradient(ellipse at 22% 88%, rgba(244,201,120,.13), transparent 25%),
+    radial-gradient(circle at 50% 45%, #354463 0%, #25334f 48%, #17233a 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+}
+/* Soft hand-drawn-looking stars and distant planets; no harsh neon grid */
+.stApp:before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  opacity: .42;
+  background-image:
+    radial-gradient(circle at 8% 16%, #f7dfad 0 2px, transparent 3px),
+    radial-gradient(circle at 21% 72%, #f7dfad 0 1.5px, transparent 3px),
+    radial-gradient(circle at 42% 24%, #fff 0 1px, transparent 2.5px),
+    radial-gradient(circle at 66% 12%, #f7dfad 0 2px, transparent 3px),
+    radial-gradient(circle at 83% 54%, #fff 0 1.5px, transparent 3px),
+    radial-gradient(circle at 92% 83%, #f7dfad 0 2px, transparent 3px),
+    radial-gradient(ellipse at 92% 28%, rgba(242,155,131,.18) 0 7%, transparent 7.4%),
+    radial-gradient(ellipse at 5% 82%, rgba(134,201,193,.16) 0 9%, transparent 9.4%);
+}
+.block-container { position: relative; z-index: 1; padding-top: 1.35rem; padding-bottom: 180px; max-width: 1500px; }
+h1,h2,h3,h4 { color: #f4d69b !important; text-shadow: 0 2px 10px rgba(0,0,0,.22); }
+p,li,label,.stMarkdown,.stCaption,[data-testid="stMetricLabel"],[data-testid="stMetricValue"],[data-testid="stMetricDelta"] { color: var(--ink) !important; }
+[data-testid="stSidebar"] { background: linear-gradient(180deg,#202d48 0%,#293954 58%,#3b3b58 100%); border-right: 1px solid rgba(244,201,120,.28); }
+[data-testid="stSidebar"] * { color: var(--ink); }
+[data-testid="stSidebar"] h1,[data-testid="stSidebar"] h2,[data-testid="stSidebar"] h3 { color: #f4d69b !important; }
+.stButton>button { background: #567f83; color: #fff !important; border: 1px solid #9bcac1; border-radius: 12px; font-weight: 750; min-height: 44px; box-shadow: 0 4px 12px rgba(0,0,0,.18); transition: all .18s ease; }
+.stButton>button:hover { background: #699995; border-color: #f4d69b; transform: translateY(-1px); }
+/* Controls: dark surface + light text, including dropdown menu and selected item */
+div[data-baseweb="select"] > div,
+div[data-baseweb="select"] [role="combobox"],
+div[data-baseweb="select"] input,
+.stNumberInput input,.stTextInput input,.stTextArea textarea {
+  background-color: #263650 !important; color: #fff8eb !important;
+  -webkit-text-fill-color: #fff8eb !important; border-color: #9aabc0 !important;
+}
+div[data-baseweb="select"] *,
+div[data-baseweb="popover"],
+div[data-baseweb="popover"] *,
+div[data-baseweb="menu"],
+div[data-baseweb="menu"] *,
+[role="listbox"], [role="option"] {
+  color: #fff8eb !important;
+}
+div[data-baseweb="popover"] ul,
+div[data-baseweb="menu"],
+[role="listbox"] { background-color: #263650 !important; }
+[role="option"] { background-color: #263650 !important; }
+[role="option"]:hover { background-color: #496477 !important; }
+.stSlider [data-baseweb="slider"] { color: #e8c783; }
+/* Alerts and expanders use dark cards, never white text on white */
+div[data-testid="stAlert"] { background: #263650 !important; border: 1px solid #9aabc0 !important; border-radius: 13px; color: #fff8eb !important; }
+div[data-testid="stAlert"] p,div[data-testid="stAlert"] span,div[data-testid="stAlert"] div { color: #fff8eb !important; }
+[data-testid="stExpander"] { background: rgba(38,54,80,.96); border: 1px solid rgba(244,201,120,.38); border-radius: 13px; }
+[data-testid="stMetric"] { background: rgba(48,65,91,.92); border: 1px solid rgba(244,201,120,.36); border-radius: 15px; padding: 13px; }
+hr { border-color: rgba(244,201,120,.32) !important; }
+/* A quiet illustrated planet in the background, behind all content */
+.stApp:after {
+  content: ""; position: fixed; width: 210px; height: 210px; right: 4%; top: 23%;
+  z-index: 0; pointer-events: none; border-radius: 50%; opacity: .20;
+  background: radial-gradient(circle at 34% 30%, #f4d69b 0 8%, #d58f82 38%, #8b718e 72%, #53647c 100%);
+  border: 2px solid rgba(247,226,183,.8);
+  box-shadow: 0 0 0 13px rgba(244,201,120,.08), 0 0 0 26px rgba(134,201,193,.06);
+  transform: rotate(-18deg);
+}
+/* Floating crew: one small corner dock, outside the content flow */
+.quest-corner-crew {
+  position: fixed; right: 18px; bottom: 72px; z-index: 999;
+  display: flex; align-items: flex-end; gap: 7px;
+  pointer-events: none;
+}
+.quest-corner-crew .mascot { font-size: 42px; line-height: 1; filter: drop-shadow(0 4px 5px rgba(0,0,0,.38)); animation: bob 3.4s ease-in-out infinite; }
+.quest-corner-crew .mascot.alien { font-size: 36px; animation-delay: .7s; }
+.quest-corner-crew .speech {
+  max-width: 150px; margin-bottom: 32px; padding: 8px 11px;
+  background: #fff2d8; color: #26334b !important;
+  border: 2px solid #d8b879; border-radius: 14px 14px 14px 4px;
+  font: 800 11px/1.3 system-ui, sans-serif;
+  box-shadow: 0 3px 10px rgba(0,0,0,.25);
+}
+@keyframes bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(2deg); } }
+@media (max-width: 700px) {
+  .block-container { padding-bottom: 135px; }
+  .quest-corner-crew { right: 8px; bottom: 62px; gap: 3px; }
+  .quest-corner-crew .mascot { font-size: 30px; }
+  .quest-corner-crew .mascot.alien { font-size: 27px; }
+  .quest-corner-crew .speech { max-width: 112px; font-size: 9px; padding: 6px 8px; margin-bottom: 22px; }
+}
 </style>
 """, unsafe_allow_html=True)
 
 st.markdown("""
-<div class="quest-crew">
-  <div class="quest-friend"><span class="avatar">🧑‍🚀</span><span class="bubble">YOU'VE GOT THIS, EXPLORER! 🚀</span></div>
-  <div class="crew-center">✦ SPACE ACADEMY • MISSION CONTROL ✦</div>
-  <div class="quest-friend"><span class="bubble">LET'S CONQUER CONICS! 👾</span><span class="avatar">👾</span></div>
+<div class="quest-corner-crew" aria-hidden="true">
+  <span class="speech">YOU'VE GOT THIS, EXPLORER! 🚀</span>
+  <span class="mascot">🧑‍🚀</span>
+  <span class="mascot alien">👾</span>
 </div>
 """, unsafe_allow_html=True)
 
@@ -986,7 +1050,6 @@ elif page == "🎮 Challenge Arena":
 st.sidebar.divider()
 st.sidebar.caption("CONIC QUEST")
 st.sidebar.caption("Explore the mathematics of our world! 🪐")
-
 
 
 
