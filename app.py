@@ -1,4 +1,3 @@
-
 import streamlit as st
 import numpy as np
 import plotly.graph_objects as go
@@ -14,133 +13,56 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-/* ===== CONIC QUEST: SPACE ARCADE THEME ===== */
-:root {
-    --cyan: #65f3ff;
-    --pink: #ff75d8;
-    --violet: #9c7bff;
-    --ink: #f6f2ff;
-}
+/* ===== CONIC QUEST: NEON COSMIC ARCADE ===== */
+:root { --cyan:#76f4ff; --pink:#ff78dc; --violet:#a58aff; --ink:#f7f4ff; }
 .stApp {
-    background:
-      radial-gradient(ellipse at 15% 15%, rgba(86, 49, 160, .42), transparent 35%),
-      radial-gradient(ellipse at 85% 25%, rgba(0, 177, 214, .20), transparent 32%),
-      radial-gradient(ellipse at 50% 90%, rgba(173, 55, 175, .22), transparent 38%),
-      linear-gradient(135deg, #090b20 0%, #111638 48%, #1b1035 100%);
-    background-size: 180% 180%;
-    animation: galaxyDrift 22s ease-in-out infinite alternate;
-    color: var(--ink);
+ background:
+   radial-gradient(ellipse at 12% 18%, rgba(0,225,255,.28), transparent 28%),
+   radial-gradient(ellipse at 88% 16%, rgba(255,54,190,.24), transparent 30%),
+   radial-gradient(ellipse at 52% 92%, rgba(119,72,255,.38), transparent 38%),
+   radial-gradient(circle at 50% 45%, #20245c 0%, #111638 48%, #080b20 100%);
+ background-attachment: fixed; color:var(--ink);
 }
-@keyframes galaxyDrift {
-    0% { background-position: 0% 0%; }
-    100% { background-position: 100% 100%; }
-}
-/* Star speckles */
-.stApp:before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    opacity: .55;
-    background-image:
-      radial-gradient(2px 2px at 12% 22%, #fff 50%, transparent 60%),
-      radial-gradient(1px 1px at 72% 18%, #9cf7ff 50%, transparent 60%),
-      radial-gradient(2px 2px at 88% 67%, #fff 50%, transparent 60%),
-      radial-gradient(1px 1px at 34% 78%, #ffb5f0 50%, transparent 60%),
-      radial-gradient(1px 1px at 56% 44%, #fff 50%, transparent 60%);
-    background-size: 310px 270px;
-    animation: twinkle 5s ease-in-out infinite alternate;
-}
-@keyframes twinkle { from { opacity: .25; } to { opacity: .7; } }
-
-.block-container { position: relative; z-index: 1; padding-top: 2rem; padding-bottom: 4rem; }
-h1, h2, h3, h4 {
-    color: #8df4ff !important;
-    text-shadow: 0 0 18px rgba(75, 221, 255, .25);
-}
-p, li, label, .stMarkdown, .stCaption, [data-testid="stMetricLabel"],
-[data-testid="stMetricValue"], [data-testid="stMetricDelta"] {
-    color: #f5f2ff !important;
-}
-[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #11152f 0%, #20143b 100%);
-    border-right: 1px solid rgba(129, 111, 255, .35);
-}
-[data-testid="stSidebar"] * { color: #f5f2ff; }
-[data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2,
-[data-testid="stSidebar"] h3 { color: #82efff !important; }
-.stButton > button {
-    background: linear-gradient(100deg, #7657ff, #168fc7 60%, #e34bb8);
-    color: #fff !important;
-    border: 1px solid rgba(174, 235, 255, .45);
-    border-radius: 14px;
-    font-weight: 800;
-    min-height: 46px;
-    box-shadow: 0 5px 20px rgba(90, 73, 255, .25);
-    transition: transform .18s ease, box-shadow .18s ease;
-}
-.stButton > button:hover {
-    border: 1px solid #9ff8ff;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 26px rgba(75, 221, 255, .35);
-}
-div[data-baseweb="select"] > div, .stNumberInput input,
-.stTextInput input, .stTextArea textarea {
-    background: #171d3c !important;
-    color: #fff !important;
-    border: 1px solid #6559a8 !important;
-}
-.stSlider [data-baseweb="slider"] { color: #76eaff; }
-[data-testid="stExpander"] {
-    background: rgba(33, 31, 72, .72);
-    border: 1px solid rgba(132, 113, 255, .42);
-    border-radius: 14px;
-}
-[data-testid="stAlert"] { border-radius: 14px; }
-[data-testid="stMetric"] {
-    background: rgba(34, 39, 83, .68);
-    border: 1px solid rgba(119, 211, 255, .25);
-    border-radius: 16px;
-    padding: 14px;
-}
-hr { border-color: rgba(145, 133, 255, .35) !important; }
-
-/* Cheer squad mascots. Hidden on narrow screens so they never cover controls. */
-.quest-mascot {
-    position: fixed;
-    bottom: 18px;
-    z-index: 999;
-    font-size: 56px;
-    line-height: 1;
-    filter: drop-shadow(0 0 13px rgba(115, 226, 255, .55));
-    animation: mascotBob 3s ease-in-out infinite;
-    pointer-events: none;
-}
-.quest-mascot.left { left: 19.5rem; }
-.quest-mascot.right { right: 18px; animation-delay: 1.1s; }
-.quest-bubble {
-    position: absolute;
-    bottom: 62px;
-    width: max-content;
-    max-width: 170px;
-    padding: 9px 12px;
-    border-radius: 14px;
-    background: #f6f2ff;
-    color: #211644 !important;
-    font: 800 12px/1.35 sans-serif;
-    box-shadow: 0 5px 22px rgba(0,0,0,.3);
-}
-.quest-mascot.left .quest-bubble { left: 0; }
-.quest-mascot.right .quest-bubble { right: 0; }
-@keyframes mascotBob {
-    0%, 100% { transform: translateY(0) rotate(-3deg); }
-    50% { transform: translateY(-12px) rotate(3deg); }
-}
-@media (max-width: 900px) { .quest-mascot { display: none; } }
+/* cosmic grid + star field */
+.stApp:before { content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.24;
+ background-image:linear-gradient(rgba(112,220,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(112,220,255,.12) 1px,transparent 1px);
+ background-size:54px 54px; mask-image:linear-gradient(to bottom,black,transparent 92%); }
+.stApp:after { content:"✦      ·          ✧                 ·       ✦            ·"; white-space:pre; position:fixed; inset:4% 0 0 0; pointer-events:none; z-index:0; color:rgba(255,255,255,.35); font-size:22px; letter-spacing:32px; line-height:110px; text-shadow:0 0 12px #76f4ff; }
+.block-container { position:relative; z-index:1; padding-top:1.3rem; padding-bottom:4rem; max-width:1500px; }
+h1,h2,h3,h4 { color:#8df4ff !important; text-shadow:0 0 16px rgba(75,221,255,.32); }
+p,li,label,.stMarkdown,.stCaption,[data-testid="stMetricLabel"],[data-testid="stMetricValue"],[data-testid="stMetricDelta"] { color:#f7f4ff !important; }
+[data-testid="stSidebar"] { background:linear-gradient(180deg,#0b1230 0%,#201344 55%,#30134a 100%); border-right:1px solid rgba(129,220,255,.38); }
+[data-testid="stSidebar"] * { color:#f7f4ff; }
+[data-testid="stSidebar"] h1,[data-testid="stSidebar"] h2,[data-testid="stSidebar"] h3 { color:#82efff !important; }
+.stButton>button { background:linear-gradient(105deg,#7657ff,#078fbd 58%,#db42ae); color:#fff !important; border:1px solid rgba(174,235,255,.55); border-radius:14px; font-weight:850; min-height:46px; box-shadow:0 5px 22px rgba(90,73,255,.32); transition:all .18s ease; }
+.stButton>button:hover { border:1px solid #b5fbff; transform:translateY(-2px); box-shadow:0 8px 30px rgba(75,221,255,.42); }
+/* dark controls: prevent white-on-white text */
+div[data-baseweb="select"]>div,.stNumberInput input,.stTextInput input,.stTextArea textarea { background:#111a3b !important; color:#fff !important; border:1px solid #8270d5 !important; }
+div[data-baseweb="popover"] ul,div[data-baseweb="menu"] { background:#111a3b !important; }
+div[data-baseweb="popover"] li,div[data-baseweb="menu"] li { color:#fff !important; }
+.stSlider [data-baseweb="slider"] { color:#76eaff; }
+/* Alerts have their own solid dark surfaces, with readable text */
+div[data-testid="stAlert"] { background:rgba(18,25,59,.98) !important; border:1px solid rgba(118,244,255,.58) !important; border-radius:15px; color:#fff !important; }
+div[data-testid="stAlert"] p,div[data-testid="stAlert"] span,div[data-testid="stAlert"] div { color:#fff !important; }
+[data-testid="stExpander"] { background:rgba(23,25,65,.94); border:1px solid rgba(132,113,255,.55); border-radius:14px; }
+[data-testid="stMetric"] { background:linear-gradient(135deg,rgba(34,39,83,.92),rgba(62,35,105,.86)); border:1px solid rgba(119,211,255,.38); border-radius:16px; padding:14px; }
+hr { border-color:rgba(145,133,255,.45) !important; }
+/* decorative mascots are in normal document flow, never fixed over text */
+.quest-crew { display:flex; justify-content:space-between; align-items:center; gap:18px; margin:0 0 18px; padding:10px 16px; border:1px solid rgba(128,224,255,.3); border-radius:20px; background:linear-gradient(100deg,rgba(23,31,78,.82),rgba(75,32,100,.72)); box-shadow:0 8px 28px rgba(0,0,0,.22); }
+.quest-friend { display:flex; align-items:center; gap:10px; min-width:0; }
+.quest-friend .avatar { font-size:36px; filter:drop-shadow(0 0 10px rgba(118,244,255,.5)); }
+.quest-friend .bubble { background:#e9f5ff; color:#18234d !important; padding:9px 13px; border-radius:13px; font:800 12px/1.35 sans-serif; box-shadow:0 3px 12px rgba(0,0,0,.2); }
+.quest-crew .crew-center { color:#a9f7ff; font-weight:900; letter-spacing:2px; text-align:center; font-size:12px; }
+@media(max-width:700px){ .quest-crew .crew-center{display:none;} .quest-friend .avatar{font-size:27px;} .quest-friend .bubble{font-size:10px;padding:7px;} }
 </style>
-<div class="quest-mascot left"><span class="quest-bubble">YOU'VE GOT THIS, EXPLORER! 🚀</span>🧑‍🚀</div>
-<div class="quest-mascot right"><span class="quest-bubble">LET'S CONQUER CONICS! 👾</span>👾</div>
+""", unsafe_allow_html=True)
+
+st.markdown("""
+<div class="quest-crew">
+  <div class="quest-friend"><span class="avatar">🧑‍🚀</span><span class="bubble">YOU'VE GOT THIS, EXPLORER! 🚀</span></div>
+  <div class="crew-center">✦ SPACE ACADEMY • MISSION CONTROL ✦</div>
+  <div class="quest-friend"><span class="bubble">LET'S CONQUER CONICS! 👾</span><span class="avatar">👾</span></div>
+</div>
 """, unsafe_allow_html=True)
 
 
@@ -506,93 +428,96 @@ elif page == "✨ Reflective Property":
 
 elif page == "🌍 Real-Life Applications":
 
-    st.title("🌍 Conics in the Real World")
+    st.title("🏥 Kidney Stone Treatment: The Mathematics of an Ellipse")
+    st.markdown("""
+    <div style="padding:18px 22px;border-radius:18px;background:linear-gradient(110deg,rgba(18,65,105,.92),rgba(67,35,112,.92));border:1px solid #70eaff;">
+      <div style="font-size:13px;letter-spacing:2px;color:#a8f7ff;font-weight:900;">REAL-WORLD MATHEMATICS • ESWL</div>
+      <div style="font-size:19px;color:#ffffff;font-weight:850;margin-top:6px;">How an ellipsoidal reflector can concentrate acoustic energy near a kidney stone</div>
+      <div style="color:#eaf5ff;margin-top:6px;">Explore the geometry, focal distances, tangent and normal, and the reflection-vector mathematics.</div>
+    </div>
+    """, unsafe_allow_html=True)
 
-    application = st.selectbox(
-        "Choose an application:",
-        [
-            "Kidney Stone Treatment",
-            "Satellite Dishes",
-            "Cassegrain Telescopes"
-        ]
-    )
+    st.subheader("1. What is ESWL?")
+    st.write("Extracorporeal shock wave lithotripsy (ESWL) is a medical technique in which externally generated acoustic shock waves are focused on a kidney stone. Some ESWL machine designs use an ellipsoidal reflector: the source is positioned near one focus and the stone is aligned near the other. The reflector's geometry helps direct the wave energy towards that second focal region.")
+    st.info("Not every ESWL machine uses the same reflector design. This page explains the ideal mathematical model, not clinical settings, treatment instructions, or a medical simulator.")
 
-    if application == "Kidney Stone Treatment":
+    st.subheader("2. The ellipse: the shape behind the idea")
+    st.write("Take an ellipse centred at the origin, with its longer axis along the x-axis. Let a be the semi-major axis and b the semi-minor axis, where a > b > 0.")
+    st.latex(r"\frac{x^2}{a^2}+\frac{y^2}{b^2}=1")
+    st.write("The distance from the centre to either focus is c. The relationship between the three lengths is:")
+    st.latex(r"c^2=a^2-b^2\qquad\Rightarrow\qquad c=\sqrt{a^2-b^2}")
+    st.write("Therefore, the two foci are:")
+    st.latex(r"F_1=(-c,0),\qquad F_2=(c,0)")
+    st.write("Other useful ellipse quantities:")
+    st.latex(r"\text{Distance between foci}=2c")
+    st.latex(r"\text{Eccentricity }e=\frac{c}{a},\qquad 0<e<1")
+    st.latex(r"PF_1+PF_2=2a\quad\text{for every point }P\text{ on the ellipse}")
 
-        st.subheader("🏥 Ellipses in ESWL Treatment")
+    st.subheader("3. Worked mathematical example")
+    st.write("For an illustrative ellipse, choose a = 5 units and b = 3 units. These are teaching dimensions, not measurements from a real treatment machine.")
+    st.latex(r"\frac{x^2}{25}+\frac{y^2}{9}=1")
+    st.latex(r"c=\sqrt{5^2-3^2}=\sqrt{25-9}=4")
+    st.latex(r"F_1=(-4,0),\qquad F_2=(4,0)")
+    st.write("At the top point P = (0, 3), the distances to both foci are:")
+    st.latex(r"PF_1=\sqrt{(0+4)^2+(3-0)^2}=\sqrt{16+9}=5")
+    st.latex(r"PF_2=\sqrt{(0-4)^2+(3-0)^2}=\sqrt{16+9}=5")
+    st.latex(r"PF_1+PF_2=5+5=10=2a")
 
-        st.write("""
-        Some extracorporeal shock wave lithotripsy (ESWL) machines
-        use an ellipsoidal reflector to concentrate acoustic
-        shock-wave energy near a kidney stone.
-        """)
+    st.subheader("4. Why does a wave from one focus head towards the other?")
+    st.write("An ellipse has a special reflection property: in the ideal specular-reflection model, a ray or wave path starting at one focus and reflecting from the elliptical boundary is directed towards the other focus. This is the key geometric reason an ellipsoidal reflector can be useful for concentrating acoustic energy.")
+    st.markdown("**Angle rule:** the angle of incidence equals the angle of reflection, when both angles are measured from the normal (the line perpendicular to the tangent).")
+    st.latex(r"\theta_{\text{incidence}}=\theta_{\text{reflection}}")
 
-        st.write("""
-        1. The reflector has an elliptical shape.
-        2. Shock waves originate near one focus.
-        3. The reflector directs energy towards the other focus.
-        4. The kidney stone is positioned near that second focus.
-        """)
+    st.subheader("5. The tangent and normal equations")
+    st.write("For a point P = (x₁, y₁) on the ellipse, implicit differentiation gives the slope of the tangent.")
+    st.latex(r"\frac{x^2}{a^2}+\frac{y^2}{b^2}=1")
+    st.latex(r"\frac{2x}{a^2}+\frac{2y}{b^2}\frac{dy}{dx}=0")
+    st.latex(r"\left.\frac{dy}{dx}\right|_{(x_1,y_1)}=-\frac{b^2x_1}{a^2y_1}")
+    st.write("So, when y₁ is non-zero, the tangent line at P is:")
+    st.latex(r"y-y_1=-\frac{b^2x_1}{a^2y_1}(x-x_1)")
+    st.write("A normal is perpendicular to the tangent. A convenient normal-direction vector comes from the gradient of the ellipse equation:")
+    st.latex(r"\vec n=\left(\frac{x_1}{a^2},\frac{y_1}{b^2}\right)")
+    st.write("At P = (0, 3) for the example ellipse, the tangent is horizontal (y = 3), and its normal is vertical (x = 0). This makes the reflection geometry easy to see.")
 
-        st.latex(r"PF_1+PF_2=2a")
+    st.subheader("6. Reflection using vectors")
+    st.write("The same reflection rule can be written with vectors. Let d be a unit vector pointing along the incoming direction, and let n-hat be a unit normal vector at the reflection point. The reflected direction r is:")
+    st.latex(r"\hat n=\frac{\vec n}{\lVert\vec n\rVert}")
+    st.latex(r"\boxed{\vec r=\vec d-2(\vec d\cdot\hat n)\hat n}")
+    st.write("The dot product measures the component of the incoming direction perpendicular to the surface. The formula reverses that normal component while leaving the tangential component unchanged. For an ideal ellipse with the source at one focus, this reflected direction points along the line towards the other focus.")
 
-        st.warning("""
-        This is a mathematical explanation, not a medical treatment
-        simulator. Real treatment uses specialised equipment and imaging.
-        """)
-
-    elif application == "Satellite Dishes":
-
-        st.subheader("📡 Parabolic Satellite Dishes")
-
-        st.write("""
-        A parabolic dish reflects approximately parallel incoming
-        signals towards its focus, where a receiver is placed.
-        """)
-
-        a = st.slider("Parabola parameter", 1.0, 4.0, 2.0)
-
-        y = np.linspace(-5, 5, 300)
-        x = y**2/(4*a)
-
-        fig = go.Figure()
-
-        fig.add_trace(go.Scatter(
-            x=x, y=y,
-            mode="lines",
-            name="Parabolic dish"
-        ))
-
-        fig.add_trace(go.Scatter(
-            x=[a], y=[0],
-            mode="markers+text",
-            text=["Focus"],
-            name="Receiver"
-        ))
-
-        fig.update_layout(**graph_layout("Parabolic Dish"))
-
-        st.plotly_chart(fig, use_container_width=True)
-
-        st.latex(r"y^2=4ax")
-
+    st.subheader("7. Interactive ellipse explorer")
+    st.write("Change a and b to see how the foci move. Keep b smaller than a.")
+    col_a, col_b = st.columns(2)
+    with col_a:
+        demo_a = st.slider("Semi-major axis a", 3.0, 8.0, 5.0, 0.5, key="eswl_a")
+    with col_b:
+        demo_b = st.slider("Semi-minor axis b", 1.0, 7.5, 3.0, 0.5, key="eswl_b")
+    if demo_b >= demo_a:
+        st.warning("For this horizontal-major-axis model, b must be smaller than a. Reduce b or increase a.")
     else:
+        demo_c = float(np.sqrt(demo_a**2-demo_b**2))
+        theta = np.linspace(0, 2*np.pi, 500)
+        px, py = 0.0, demo_b
+        fig = go.Figure()
+        fig.add_trace(go.Scatter(x=demo_a*np.cos(theta), y=demo_b*np.sin(theta), mode="lines", name="Elliptical reflector", line=dict(width=4, color="#69eaff")))
+        fig.add_trace(go.Scatter(x=[-demo_c, demo_c], y=[0, 0], mode="markers+text", text=["F₁: source focus", "F₂: target focus"], textposition="bottom center", marker=dict(size=13, color=["#ff83db", "#ffe27a"]), name="Foci"))
+        fig.add_trace(go.Scatter(x=[-demo_c, px], y=[0, py], mode="lines", name="Incoming focal path", line=dict(width=3, color="#ff83db")))
+        fig.add_trace(go.Scatter(x=[px, demo_c], y=[py, 0], mode="lines", name="Reflected focal path", line=dict(width=3, color="#ffe27a")))
+        fig.add_trace(go.Scatter(x=[px], y=[py], mode="markers+text", text=["P"], textposition="top right", marker=dict(size=11, color="#ffffff"), name="Reflection point"))
+        fig.update_layout(**graph_layout("IDEAL ELLIPTICAL REFLECTION MODEL", 470))
+        fig.update_layout(legend=dict(orientation="h", y=-0.22), paper_bgcolor="rgba(10,14,38,.2)", plot_bgcolor="rgba(10,14,38,.35)")
+        st.plotly_chart(fig, use_container_width=True)
+        st.metric("Distance from centre to each focus (c)", f"{demo_c:.3f} units")
+        st.latex(rf"c=\sqrt{{{demo_a:g}^2-{demo_b:g}^2}}={demo_c:.3f}")
 
-        st.subheader("🔭 Cassegrain Telescopes")
-
-        st.write("""
-        A common Cassegrain telescope uses a parabolic primary mirror
-        and a hyperbolic secondary mirror.
-
-        The secondary mirror redirects light through an opening
-        in the primary mirror towards the detector or eyepiece.
-        """)
-
-        st.latex(r"\frac{x^2}{a^2}-\frac{y^2}{b^2}=1")
-
-        st.info("The exact mirror design varies between telescope models.")
-
-
+    st.subheader("8. How the mathematics connects to the application")
+    st.markdown("""
+    1. **Model the reflector:** represent its ideal cross-section with the ellipse equation.
+    2. **Locate the foci:** calculate c from c² = a² − b², then use (−c, 0) and (c, 0).
+    3. **Use the focal property:** the ideal reflection geometry directs energy from one focal region towards the other.
+    4. **Understand the real system:** medical equipment uses specialised acoustic sources, imaging, calibration and clinical judgement. The simple ellipse model explains the geometry, but it does not determine treatment settings or guarantee that all energy reaches one exact point.
+    """)
+    st.caption("Mathematics note: all dimensions in the worked example and interactive graph are arbitrary illustrative units. Real ESWL systems vary in design and are operated by trained medical professionals.")
 
 
 elif page == "🎮 Challenge Arena":
@@ -1061,5 +986,7 @@ elif page == "🎮 Challenge Arena":
 st.sidebar.divider()
 st.sidebar.caption("CONIC QUEST")
 st.sidebar.caption("Explore the mathematics of our world! 🪐")
+
+
 
 
